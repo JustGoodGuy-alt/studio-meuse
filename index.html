@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Studio Meuse</title>
+<meta name="claude:search" content="Portfolio d'une petite agence web, Studio Meuse. Trois sites d'exemple pour un salon de coiffure, un restaurant et un chauffagiste, plus une boutique en ligne, montrés sur ordinateur et téléphone, avec les formules, les prix et le déroulement. Page en français et en anglais, fond jaune vif, texte noir.">
+<meta name="description" content="Des sites clairs pour les petites entreprises, dans votre langue et à prix fixe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd52e;--k:#141414;--w:#fff;--g:#55524a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--k);font:17px/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+.in{max-width:1240px;margin:auto;padding:0 24px}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,48px)}p{margin:0;max-width:60ch}a{color:inherit}img{display:block;width:100%}
+.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--k);color:#fff;font-weight:700;text-decoration:none}
+:focus-visible{outline:3px solid #1240d6;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{background:var(--y);overflow:hidden}
+.nav{display:flex;align-items:center;gap:28px;height:76px;font-weight:500}.nav b{font-size:21px;font-weight:800;margin-right:auto}.nav a{text-decoration:none;padding:10px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:32px}
+.hero h1{font-size:clamp(40px,5.2vw,68px)}.hero p{font-size:19px;margin:22px 0 28px}.hero>div:first-child{padding-bottom:64px}
+.tel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-self:end}
+.tel img{border-radius:22px 22px 0 0;border:6px solid var(--k);border-bottom:0;aspect-ratio:390/700;object-fit:cover;object-position:top}
+.tel{align-items:end}.tel img:nth-child(1){aspect-ratio:390/610}.tel img:nth-child(3){aspect-ratio:390/655}
+.lg button{font:700 15px "Schibsted Grotesk",Arial,sans-serif;background:none;border:0;color:inherit;min-width:44px;min-height:44px;cursor:pointer}.lg button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(max-width:820px){.nav a:not(.k){display:none}.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div:first-child{padding-bottom:36px}.tel{gap:8px}.tel img{border-width:4px;border-radius:14px 14px 0 0}}
+</style>
+<header class="top"><div class="in nav"><b>Studio Meuse</b><a href="#exemples">Exemples</a><a href="#prix">Prix</a><a href="#suite">Déroulement</a><span class="lg" role="group" aria-label="Langue / Language"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button></span></div>
+<div class="in hero"><div>
+<h1>Un site clair, pour que vos clients vous trouvent et réservent.</h1>
+<p>Nous créons des sites pour les salons, restaurants, artisans et indépendants. Dans votre langue, à prix fixe, où que vous soyez.</p>
+<a class="b" href="#exemples">Voir les exemples</a></div>
+<div class="tel"><img src="img/coiffeur-tel.jpg" alt="Site du salon Maison Orsel sur téléphone"><img src="img/restaurant-tel.jpg" alt="Site du Bistrot des Quais sur téléphone"><img src="img/chauffagiste-tel.jpg" alt="Site de Verbeke Chauffage sur téléphone"></div>
+</div></header>
+
+<style>
+#exemples{padding:88px 0}
+#exemples .note{color:var(--g);margin:14px 0 56px}
+.ex{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:80px}
+.ex:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.ex:nth-of-type(even) .im{order:2}.ex:last-child{margin-bottom:0}
+.im{display:block;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 #0002,0 24px 50px #00000026}
+.ex h3{font-size:32px;margin-bottom:6px}.ex .m{color:var(--g)}.ex ul{padding:0;list-style:none;margin:20px 0 26px}.ex li{padding:10px 0;border-top:1px solid #ddd}
+@media(max-width:820px){#exemples{padding:60px 0}.ex,.ex:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:60px}.ex:nth-of-type(even) .im{order:0}}
+</style>
+<section id="exemples"><div class="in"><h2>Quatre exemples, quatre styles</h2>
+<p class="note">Ce sont des démonstrations : les trois premières entreprises sont fictives. Votre site aura vos textes, vos photos et vos couleurs.</p>
+<article class="ex"><a class="im" href="coiffeur/index.html"><img src="img/coiffeur.jpg" alt="Page d'accueil du salon Maison Orsel, en noir et blanc"></a><div><h3>Maison Orsel</h3><p class="m">Salon de coiffure, Paris</p><ul><li>Demande de rendez-vous par prestation et par coiffeur</li><li>Tarifs lisibles d'un coup d'œil</li><li>« Ouvert » ou « fermé » affiché selon l'heure</li></ul><a class="b" href="coiffeur/index.html">Visiter le site</a></div></article>
+<article class="ex"><a class="im" href="restaurant/index.html"><img src="img/restaurant.jpg" alt="Page d'accueil du Bistrot des Quais, en bordeaux"></a><div><h3>Bistrot des Quais</h3><p class="m">Restaurant, Lyon</p><ul><li>Carte et prix directement sur la page, sans PDF</li><li>Réservation : jour, heure et nombre de personnes</li><li>Horaires et accès faciles à trouver</li></ul><a class="b" href="restaurant/index.html">Visiter le site</a></div></article>
+<article class="ex"><a class="im" href="chauffagiste/index.html"><img src="img/chauffagiste.jpg" alt="Page d'accueil de Verbeke Chauffage, en bleu"></a><div><h3>Verbeke Chauffage</h3><p class="m">Artisan, Bruxelles</p><ul><li>Bouton d'appel toujours visible sur téléphone</li><li>Demande de devis avec le quartier et le problème</li><li>Services et prix de départ expliqués</li></ul><a class="b" href="chauffagiste/index.html">Visiter le site</a></div></article>
+<article class="ex"><div class="im"><img src="img/mirance.jpg" alt="Page d'accueil de Mirance, un sac ouvert à l'intérieur rouge"></div><div><h3>Mirance</h3><p class="m">Boutique en ligne, notre propre projet</p><ul><li>Produit animé dès l'ouverture de la page</li><li>Choix du cuir et de la couleur</li><li>Panier et pages de marque</li></ul></div></article>
+</div></section>
+
+<style>
+#prix{background:var(--k);color:#fff;padding:88px 0}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px}
+.pr div{padding:28px;border-top:1px solid #555}.pr .hi{background:var(--y);color:var(--k);border-color:var(--y);border-radius:12px}
+.pr h3{font-size:22px}.pr strong{display:block;font-size:48px;letter-spacing:-.03em;line-height:1.1;margin-top:14px}.pr span{display:block;font-weight:500;margin-bottom:16px}
+#prix>.in>p{color:#c9c7c0;margin-top:28px}
+@media(max-width:820px){#prix{padding:60px 0}.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prix"><div class="in"><h2>Des prix fixes, connus avant de commencer</h2><div class="pr">
+<div><h3>Essentiel</h3><strong>390 €</strong><span>puis 49 € par mois</span><p>Site d'une page en deux langues, fiche Google optimisée, hébergement et une modification par mois.</p></div>
+<div class="hi"><h3>Pro</h3><strong>690 €</strong><span>puis 89 € par mois</span><p>Site complet en deux langues, réservation ou devis en ligne, référencement local et rapport mensuel.</p></div>
+<div><h3>Boutique</h3><strong>1 290 €</strong><span>puis 129 € par mois</span><p>Boutique Shopify en deux langues, paiements configurés et mise à jour des produits.</p></div>
+</div><p>Prix en euros, hors taxes. Nous travaillons à distance et acceptons des clients de tous pays. Vous pouvez arrêter l'abonnement avec un mois de préavis, et le site reste à vous.</p></div></section>
+
+<style>
+#suite{padding:88px 0}.st{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.st li{border-top:6px solid var(--y);padding-top:18px}.st h3{font-size:21px;margin-bottom:8px}
+.end{background:var(--y);padding:72px 0}.end p{font-size:19px;margin-top:16px}
+footer{padding:28px 0;font-size:14px;color:var(--g)}
+@media(max-width:820px){#suite{padding:60px 0}.st{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section id="suite"><div class="in"><h2>En ligne en 7 jours</h2><ol class="st">
+<li><h3>Vous envoyez vos infos</h3><p>Horaires, prix, photos et logo, simplement par message.</p></li>
+<li><h3>Vous voyez une première version</h3><p>Sous 3 jours, sur votre téléphone et votre ordinateur.</p></li>
+<li><h3>On ajuste</h3><p>Deux séries de modifications sont comprises.</p></li>
+<li><h3>Le site est publié</h3><p>Sur votre propre nom de domaine.</p></li></ol></div></section>
+<section class="end"><div class="in"><h2>Envie de voir à quoi ressemblerait le vôtre ?</h2><p>Répondez simplement au message qui vous a amené ici, avec le nom de votre entreprise.</p></div></section>
+<footer><div class="in">Studio Meuse. Photos des trois premiers exemples : Pexels.</div></footer>
+<script>
+{
+const EN={"Exemples": "Examples", "Prix": "Prices", "Déroulement": "How it works", "Un site clair, pour que vos clients vous trouvent et réservent.": "A clear website, so customers find you and book.", "Nous créons des sites pour les salons, restaurants, artisans et indépendants. Dans votre langue, à prix fixe, où que vous soyez.": "We build websites for salons, restaurants, trades and freelancers. In your language, at a fixed price, wherever you are.", "Voir les exemples": "See the examples", "Quatre exemples, quatre styles": "Four examples, four styles", "Ce sont des démonstrations : les trois premières entreprises sont fictives. Votre site aura vos textes, vos photos et vos couleurs.": "These are demonstrations: the first three businesses are fictional. Your site will have your words, your photos and your colours.", "Salon de coiffure, Paris": "Hair salon, Paris", "Demande de rendez-vous par prestation et par coiffeur": "Booking request by service and by stylist", "Tarifs lisibles d'un coup d'œil": "Prices you can read at a glance", "« Ouvert » ou « fermé » affiché selon l'heure": "Shows “open” or “closed” depending on the time", "Visiter le site": "Visit the site", "Restaurant, Lyon": "Restaurant, Lyon", "Carte et prix directement sur la page, sans PDF": "Menu and prices right on the page, no PDF", "Réservation : jour, heure et nombre de personnes": "Booking by day, time and number of guests", "Horaires et accès faciles à trouver": "Opening hours and directions easy to find", "Artisan, Bruxelles": "Heating engineer, Brussels", "Bouton d'appel toujours visible sur téléphone": "Call button always in view on phones", "Demande de devis avec le quartier et le problème": "Quote request with the area and the problem", "Services et prix de départ expliqués": "Services and starting prices explained", "Boutique en ligne, notre propre projet": "Online shop, our own project", "Produit animé dès l'ouverture de la page": "Product animation as soon as the page opens", "Choix du cuir et de la couleur": "Choice of leather and colour", "Panier et pages de marque": "Basket and brand pages", "Des prix fixes, connus avant de commencer": "Fixed prices, agreed before we start", "Essentiel": "Essential", "puis 49 € par mois": "then €49 a month", "puis 89 € par mois": "then €89 a month", "puis 129 € par mois": "then €129 a month", "Boutique": "Shop", "390 €": "€390", "690 €": "€690", "1 290 €": "€1,290", "Site d'une page en deux langues, fiche Google optimisée, hébergement et une modification par mois.": "One-page site in two languages, improved Google listing, hosting and one change a month.", "Site complet en deux langues, réservation ou devis en ligne, référencement local et rapport mensuel.": "Full site in two languages, online booking or quotes, local search setup and a monthly report.", "Boutique Shopify en deux langues, paiements configurés et mise à jour des produits.": "Shopify store in two languages, payments set up and product updates.", "Prix en euros, hors taxes. Nous travaillons à distance et acceptons des clients de tous pays. Vous pouvez arrêter l'abonnement avec un mois de préavis, et le site reste à vous.": "Prices in euros, before tax. We work remotely and welcome clients from any country. You can stop the subscription with one month's notice, and the site stays yours.", "En ligne en 7 jours": "Online in 7 days", "Vous envoyez vos infos": "You send your details", "Horaires, prix, photos et logo, simplement par message.": "Opening hours, prices, photos and logo, simply by message.", "Vous voyez une première version": "You see a first version", "Sous 3 jours, sur votre téléphone et votre ordinateur.": "Within 3 days, on your phone and computer.", "On ajuste": "We adjust it", "Deux séries de modifications sont comprises.": "Two rounds of changes are included.", "Le site est publié": "The site goes live", "Sur votre propre nom de domaine.": "On your own domain name.", "Envie de voir à quoi ressemblerait le vôtre ?": "Want to see what yours could look like?", "Répondez simplement au message qui vous a amené ici, avec le nom de votre entreprise.": "Just reply to the message that brought you here, with the name of your business.", "Studio Meuse. Photos des trois premiers exemples : Pexels.": "Studio Meuse. Photos in the first three examples: Pexels."};
+const els=[...document.querySelectorAll('nav a,.nav a,h1,h2,h3,p,li,.b,strong,span,footer .in')].filter(e=>!e.children.length&&EN[e.textContent.trim()]);
+const fr=els.map(e=>e.textContent);
+const set=l=>{els.forEach((e,i)=>e.textContent=l=='en'?EN[fr[i].trim()]:fr[i]);document.querySelectorAll('img').forEach(i=>{const f=i.getAttribute('src');if(!f.includes('mirance'))i.setAttribute('src',f.replace(/img\/(en-)?/,l=='en'?'img/en-':'img/'))});document.documentElement.lang=l;for(const x of['fr','en'])document.getElementById('l'+x).setAttribute('aria-pressed',x==l);try{localStorage.setItem('sm-lang',l)}catch(e){}};
+let l=(navigator.language||'fr').startsWith('fr')?'fr':'en';try{l=localStorage.getItem('sm-lang')||l}catch(e){}
+document.getElementById('lfr').addEventListener('click',()=>set('fr'));document.getElementById('len').addEventListener('click',()=>set('en'));set(l);
+}
+</script>
+</body></html>
