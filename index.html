@@ -9,93 +9,109 @@
 <meta name="description" content="Des sites qui donnent envie d'entrer, pour les restaurants, salons, artisans et petits commerces. En ligne en 7 jours, à prix fixe.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/logo.png">
-<link rel="preload" as="image" href="img/meuse.webp">
+<link rel="preload" as="image" href="img/meuse.webp"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/sg.woff2">
 <style>
-@font-face{font-family:SG;src:url(fonts/sg.woff2);font-weight:400 900;font-display:swap}
-:root{color-scheme:light;--nuit:#170d38;--vio:#2a1a5e;--or:#ffa663;--co:#ff6f6b;--ink:#1c1238;--mid:#5d5673;--p:clamp(20px,4.4vw,72px);--e:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--nuit);color:#fff;font:400 18px/1.5 SG,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}p,h1,h2,h3{margin:0}
-h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:99px;background:var(--or);color:var(--nuit);font-weight:700;transition:background .3s,transform .4s var(--e)}.btn:hover{background:#ffbd8a;transform:translateY(-2px)}
-/* accueil */
-.top{position:relative;height:100svh;min-height:640px;overflow:hidden}
-.top>img,.top>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.top>canvas{opacity:0;transition:opacity .4s}.top>canvas.on{opacity:1}
-nav{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);padding:clamp(16px,2.2vw,30px) var(--p);font-weight:500}
-.logo{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:700;font-size:21px;letter-spacing:-.03em;white-space:nowrap}.logo img{width:44px;height:44px;border-radius:50%}
-nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:6px}
+@font-face{font-family:SG;src:url(fonts/sg.woff2);font-weight:400 900;font-display:swap}@font-face{font-family:News;src:url(fonts/news.woff2);font-weight:200 800;font-display:swap}@font-face{font-family:Marc;src:url(fonts/marc.woff2);font-display:swap}@font-face{font-family:Geist;src:url(frost/fonts/geist.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--nuit:#100a28;--or:#ffa663;--p:clamp(20px,4.4vw,72px);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--nuit)}
+body{margin:0;color:#fff;font:400 18px/1.5 SG,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}p,h1,h2,h3{margin:0}h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+#fond{position:fixed;inset:0;z-index:-1}#fond img,#fond canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#eau{opacity:0;transition:opacity .4s}#eau.on{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:99px;background:var(--or);color:#1a0d30;font-weight:700;transition:background .3s,transform .4s var(--e)}.btn:hover{background:#ffc394;transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.top{position:relative;height:100svh;min-height:600px}
+nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);padding:clamp(16px,2.2vw,30px) var(--p);font-weight:500}.logo{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:700;font-size:21px;letter-spacing:-.03em;white-space:nowrap}.logo img{width:44px;height:44px;border-radius:50%}nav a:not(.logo){padding:10px 0}nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:6px}
 .lg button{min-height:44px;padding:0 9px;border:0;background:none;opacity:.65;font-weight:600}.lg [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.txt{position:absolute;z-index:1;left:var(--p);bottom:clamp(40px,8svh,90px);width:min(47%,780px)}
-h1{font-size:clamp(50px,min(6.7vw,12.6svh),122px)}
-.txt p{max-width:33ch;margin:26px 0 32px;font-size:clamp(18px,1.45vw,22px);line-height:1.45}
-/* exemples */
-.intro{padding:clamp(90px,11vw,180px) var(--p) clamp(50px,6vw,90px);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;align-items:end}
-h2{font-size:clamp(46px,7vw,124px)}.intro p{color:#cfc6ea;max-width:36ch}
-.ex{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;border-radius:34px 34px 0 0;background:var(--b);color:var(--c);display:grid;grid-template-columns:minmax(290px,3.4fr) minmax(0,9fr);gap:clamp(24px,3.6vw,64px);align-items:center;padding-left:var(--p)}
-.ex h3{font-size:clamp(38px,4vw,70px)}.ex .m{margin:12px 0 22px;opacity:.8}.ex .l{max-width:30ch;margin-bottom:30px}
-.ex .btn{background:var(--c);color:var(--b)}.ex .btn:hover{background:var(--c)}
-.scr{position:relative;align-self:center;width:calc(100% + 5vw);aspect-ratio:16/10;max-height:86svh;border-radius:18px 0 0 18px;overflow:hidden;box-shadow:0 50px 100px -30px #0009,0 0 0 1px #ffffff1f;background:#0002}
-.scr>img{width:100%;height:100%;object-fit:cover;object-position:0 0}.scr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s;pointer-events:none}.scr iframe.on{opacity:1}
-.scr>.tel{display:none}
+.txt{position:absolute;left:var(--p);bottom:clamp(40px,8svh,90px);width:min(47%,780px)}h1{font-size:clamp(50px,min(6.7vw,12.6svh),122px)}.txt p{max-width:33ch;margin:26px 0 32px;font-size:clamp(18px,1.45vw,22px);line-height:1.45}
+/* la traversee */
+#exemples{position:relative;height:calc(100svh + var(--n)*135vh)}.sc{position:sticky;top:0;height:100svh;overflow:hidden}
+.fen{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--a,0%) var(--b,0%) round var(--r,0px))}.fen canvas{position:absolute;inset:0;width:100%;height:100%}#fum{visibility:hidden}.fen>.f0{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.v{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity,transform}.v:before{content:"";position:absolute;inset:0;background:var(--g,none)}.v>*{position:absolute}
+.v .n{left:var(--p);top:clamp(20px,3.2vw,44px);font-size:27px;line-height:1}.v .me{right:var(--p);top:clamp(20px,3.2vw,44px);display:flex;gap:clamp(18px,2.4vw,38px);font-size:17px}.v h3{text-wrap:balance}
+.v0{color:#fbeede;--g:linear-gradient(#150b0799,#150b0700 24%,#150b0700 46%,#150b07d9)}.v0 .n,.v0 h3{font-family:News,serif;font-weight:400}.v0 h3{left:var(--p);bottom:clamp(110px,17svh,170px);font-size:clamp(54px,min(8.4vw,16svh),160px);line-height:.86;letter-spacing:-.05em;max-width:9.6ch}
+.v1{color:#f5f5f5;text-align:center;font-family:Geist,Arial,sans-serif;--g:linear-gradient(#0000 50%,#000b)}.v1 .logo{height:26px;display:block}.v1 .me{font-size:15px}.v1 .ce{left:5vw;right:5vw;top:46%;transform:translateY(-50%)}.v1 h3{font-size:clamp(50px,9.6vw,176px);letter-spacing:-.05em;font-weight:600;line-height:1.02;padding-bottom:.08em;background:linear-gradient(#fff 30%,#b9b9b9);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}.v1 q{display:block;quotes:"« " " »";font:italic clamp(19px,1.9vw,27px)/1.45 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;max-width:28em;margin:10px auto 0;text-wrap:balance;color:#dcdcdc}
+.v2{color:#f3ead6;--g:linear-gradient(90deg,#14141df5,#14141dd0 26%,#14141d00 58%),linear-gradient(#14141dcc,#14141d00 24%,#14141d00 70%,#14141dcc)}.v2 .n,.v2 h3{font-family:Marc,serif;font-weight:400;color:#e9bf68}.v2 h3{left:var(--p);top:50%;transform:translateY(-54%);font-size:clamp(52px,min(7vw,15svh),136px);line-height:.92;letter-spacing:-.035em;max-width:6.6ch}
+.v3{color:#eef0e8;--g:linear-gradient(#1d2a24aa,#1d2a2400 24%,#1d2a2400 68%,#1d2a24d0)}.v3 .n{left:0;right:0;text-align:center;font:400 26px/1 Marc,serif;letter-spacing:.06em}.v3 h3{font-family:Marc,serif;font-weight:400;left:var(--p);top:21%;font-size:clamp(50px,6.4vw,118px);letter-spacing:-.02em;line-height:1}
+.bar{position:absolute;z-index:5;left:var(--p);right:var(--p);bottom:clamp(18px,2.4vw,34px);display:flex;align-items:center;gap:22px;opacity:0;transition:opacity .4s}.sc.plein .bar{opacity:1}
+.et{display:flex;gap:clamp(8px,1vw,16px);flex:1;max-width:820px}.et button{flex:1;text-align:left;border:0;background:none;padding:12px 0 6px;font-size:16px;font-weight:500;line-height:1.25;opacity:.72;transition:opacity .3s}.et button:hover,.et [aria-current]{opacity:1}.et i{display:block;height:3px;border-radius:3px;background:#ffffff4d;overflow:hidden;margin-bottom:10px}.et i:after{content:"";display:block;height:100%;background:#fff;transform:scaleX(var(--k,0));transform-origin:0 0}
+.bar a{margin-left:auto;background:#fff;color:#140c26;min-height:50px;white-space:nowrap}.bar a:hover{background:#ffe3cd}.bar a[hidden]{display:none}
 /* prix */
-.prix{position:relative;background:#fff;color:var(--ink);border-radius:34px 34px 0 0;padding:clamp(80px,10vw,170px) var(--p) clamp(70px,8vw,130px)}
-.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,60px);margin:clamp(44px,6vw,100px) 0 44px}
-.pr>div{border-top:3px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;align-items:flex-start}.pr h3{font-size:clamp(25px,2.1vw,34px)}
-.pr strong{display:block;margin:26px 0 12px;font-weight:700;font-size:clamp(60px,8vw,144px);line-height:.8;letter-spacing:-.075em;white-space:nowrap;background:linear-gradient(#ff9d4f,#f4525f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .06em .06em 0}
-.pr span{font-weight:600;font-size:20px}.pr ul{width:100%;list-style:none;margin:20px 0 0;padding:0;color:var(--mid)}.pr li{padding:9px 0;border-top:1px solid #e6e1f1}.pr li:first-child{border:0}
-.prix>p{max-width:68ch;color:var(--mid)}
-/* deroulement */
-.suite{background:var(--vio);padding:clamp(80px,10vw,170px) var(--p)}
-.st{list-style:none;margin:clamp(50px,7vw,110px) 0 0;padding:0;display:grid;grid-template-columns:1fr 2fr 3fr 1fr;border-radius:14px;overflow:hidden}
-.st li{padding:22px clamp(14px,1.6vw,26px) 34px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;color:var(--nuit)}
-.st li:nth-child(1){background:#ffc184}.st li:nth-child(2){background:#ffa663}.st li:nth-child(3){background:#ff8a67}.st li:nth-child(4){background:#ff6f6b}
-.st b{font-weight:700;font-size:18px}.st h3{font-size:clamp(23px,2vw,33px);line-height:1.04;margin-bottom:10px}.st p{font-size:17px;line-height:1.4;max-width:30ch}
-/* fin */
-.end{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;overflow:hidden;padding:clamp(80px,10vw,150px) var(--p)}
-.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.end:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#170d38d9,#170d3800 70%)}.end div{position:relative;z-index:1;max-width:min(50%,760px)}.end p{max-width:38ch;margin:24px 0 32px;font-size:20px}
-footer{padding:26px var(--p);display:flex;flex-wrap:wrap;gap:10px 34px;font-size:15px;color:#cfc6ea}footer span{margin-right:auto}footer a{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:860px){
- nav a:not(.logo){display:none}.txt{top:92px;bottom:auto;width:auto;right:var(--p)}h1{font-size:clamp(46px,13.6vw,76px)}.txt p{margin:14px 0 20px;max-width:30ch}
- .intro,.pr{grid-template-columns:minmax(0,1fr)}
- .ex{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:22px;padding:34px 0 0 var(--p);min-height:0}.ex h3{font-size:42px}.ex .m{margin:6px 0 10px}.ex .l{margin-bottom:16px;padding-right:var(--p);font-size:17px;line-height:1.4}.ex .btn{min-height:50px;padding:0 22px}
- .scr{width:calc(100% - var(--p));aspect-ratio:auto;height:min(118vw,calc(100svh - 270px));max-height:none;margin-top:4px;border-radius:16px;align-self:start}.scr>img{object-position:62% 0}.scr iframe{display:none}.scr>.tel{display:block;position:absolute;inset:0;object-position:50% 0}
- .pr{gap:54px}.st{grid-template-columns:minmax(0,1fr)}.st li{min-height:0;gap:12px;padding:20px 20px 24px}
- .end{align-items:flex-start;min-height:760px}.end div{max-width:none}.end>img{object-position:60% 50%}
-}
+.prix{padding:clamp(110px,17vh,200px) var(--p) clamp(80px,12vh,150px)}h2{font-size:clamp(46px,6.6vw,118px);max-width:12ch}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(40px,6vw,90px) 0 34px;border-top:1px solid #ffffff40}
+.pr button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;padding:28px clamp(16px,2.2vw,40px) 34px 0;transition:padding .5s var(--e)}.pr button+button{padding-left:clamp(16px,2.2vw,40px);border-left:1px solid #ffffff40}
+.pr button:before{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;border-radius:4px;background:linear-gradient(90deg,#ffd9a3,#ff6a55);transform:scaleX(0);transform-origin:0 0;transition:transform .6s var(--e)}.pr button:hover:before,.pr [aria-pressed=true]:before{transform:none}
+.pr b{display:block;font-size:clamp(23px,1.9vw,30px);letter-spacing:-.03em}.pr strong{display:block;margin:20px 0 10px;font-weight:700;font-size:clamp(56px,7.6vw,136px);line-height:.86;letter-spacing:-.07em;white-space:nowrap;transition:color .4s}.pr [aria-pressed=true] strong,.pr button:hover strong{color:#ffc58a}.pr span{font-weight:600;font-size:19px}.pr em{display:block;font-style:normal;margin-top:16px;color:#e2dcf4;line-height:1.7;font-size:17px}
+.prix>p{max-width:66ch;color:#d9d2ee}
+/* votre nom */
+.nom{position:relative;height:200vh}.nom>div{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(34px,6svh,70px) var(--p) clamp(30px,6svh,64px)}
+.nom h2{font-size:clamp(30px,3.6vw,60px);max-width:none;letter-spacing:-.035em}.nom form{width:min(100%,680px)}.ch{display:flex;gap:8px;padding:8px;border-radius:99px;background:#130b30c9;border:1px solid #ffffff59;backdrop-filter:blur(10px)}.ch:focus-within{border-color:#ffc58a}.ch input{flex:1;border:0;background:none;padding:0 0 0 24px;min-height:56px;font-size:19px;outline:0}.ch input::placeholder{color:#cfc7e6;opacity:1}
+.nom form p{margin-top:16px;min-height:3em;color:#e6e0f6;text-wrap:balance}.gros{display:none;font-size:clamp(50px,11vw,170px);font-weight:800;letter-spacing:-.05em;line-height:1;overflow-wrap:anywhere}.nogl .gros{display:block}.nogl #fond:after{content:"";position:absolute;inset:0;background:#120a2ccc;opacity:var(--nu,0)}
+footer{padding:24px var(--p);display:flex;flex-wrap:wrap;gap:8px 34px;font-size:15px;color:#d9d2ee;background:#0d0822cc}footer span{margin-right:auto}footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){nav a:not(.logo){display:none}.txt{top:92px;bottom:auto;width:auto;right:var(--p)}h1{font-size:clamp(46px,13.6vw,76px)}.txt p{margin:14px 0 20px;max-width:30ch}
+.v .me{display:none}.v .n{font-size:24px}.v0 h3{bottom:150px;font-size:clamp(50px,15.5vw,84px)}.v1 h3{font-size:clamp(46px,14vw,80px)}.v2{--g:linear-gradient(#14141dee,#14141dc0 30%,#14141d00 58%,#14141d00 72%,#14141dee)}.v2 h3{top:84px;transform:none;font-size:clamp(50px,14.5vw,80px);max-width:none}.v3 h3{top:auto;bottom:120px;font-size:clamp(50px,14.5vw,80px)}
+.bar{flex-direction:column;align-items:stretch;gap:12px}.et button{font-size:0;padding:6px 0}.et i{margin:0}.et [aria-current]{font-size:0}.bar a{margin:0}
+.pr{grid-template-columns:minmax(0,1fr)}.pr button,.pr button+button{padding:26px 0 30px;border-left:0}.pr button+button{border-top:1px solid #ffffff40}.pr strong{font-size:clamp(66px,20vw,96px)}
+.ch{flex-wrap:wrap;border-radius:26px}.ch input{flex:1 1 100%;padding:0 16px;min-height:50px}.ch .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><img src="img/meuse.webp" alt="Coucher de soleil sur l'eau, avec le M de Studio Meuse qui s'y reflète" fetchpriority="high"><canvas id="eau" aria-hidden="true"></canvas>
-<nav aria-label="Principal"><a class="logo" href="#"><img src="img/logo.png" alt="">Studio Meuse</a><a href="#exemples" data-en="Examples">Exemples</a><a href="#prix" data-en="Prices">Prix</a><a href="#suite" data-en="How it works">Déroulement</a><span class="lg" role="group" aria-label="Langue / Language"><button id="lfr">FR</button><button id="len">EN</button></span></nav>
-<div class="txt"><h1 data-en="Websites that make people want to walk in">Des sites qui donnent envie d'entrer</h1><p data-en="For restaurants, salons, trades and small shops. Online in 7 days, at a fixed price.">Pour les restaurants, salons, artisans et petits commerces. En ligne en 7 jours, à prix fixe.</p><a class="btn" href="#exemples" data-en="See the examples">Voir les exemples</a></div></header>
+<div id="fond"><img id="eaui" src="img/meuse.webp" alt="" fetchpriority="high"><canvas id="eau" aria-hidden="true"></canvas></div>
+<header class="top"><nav aria-label="Principal"><a class="logo" href="#"><img src="img/logo.png" alt="">Studio Meuse</a><a href="#exemples" data-en="Examples">Exemples</a><a href="#prix" data-en="Prices">Prix</a><a href="#nom" data-en="Try your name">Essayer votre nom</a><span class="lg" role="group" aria-label="Langue / Language"><button id="lfr">FR</button><button id="len">EN</button></span></nav>
+<div class="txt"><h1 data-en="Websites that make people want to walk in">Des sites qui donnent envie d'entrer</h1><p data-en="For restaurants, salons, trades and small shops. Online in 7 days, at a fixed price.">Pour les restaurants, salons, artisans et petits commerces. En ligne en 7 jours, à prix fixe.</p><a class="btn" href="#exemples" data-en="Step inside the examples">Entrer dans les exemples</a></div></header>
 <main>
-<div class="intro" id="exemples"><h2 data-en="Four businesses, four front doors">Quatre métiers, quatre entrées</h2><p data-en="The first three businesses are fictional: they show what a home page can look like. Yours will have your own words, photos and colours.">Les trois premières entreprises sont fictives : elles montrent à quoi peut ressembler une page d'accueil. La vôtre aura vos textes, vos photos et vos couleurs.</p></div>
-<div id="exs"></div>
-<section class="prix" id="prix"><h2 data-en="You know the price before we start">Le prix, vous le connaissez avant de commencer</h2><div class="pr" id="pr"></div><p data-en="Prices in euros, before tax. We work remotely and welcome clients from any country. You can stop the subscription with one month's notice, and the site stays yours.">Prix en euros, hors taxes. Nous travaillons à distance et acceptons des clients de tous pays. Vous pouvez arrêter l'abonnement avec un mois de préavis, et le site reste à vous.</p></section>
-<section class="suite" id="suite"><h2 data-en="Seven days, start to finish">Sept jours, du début à la fin</h2><ol class="st" id="st"></ol></section>
-<section class="end"><img src="img/meuse.webp" alt="" loading="lazy"><div><h2 data-en="And yours?">Et le vôtre ?</h2><p data-en="Send us the name of your business on Instagram. We will show you a first idea before you decide anything.">Envoyez-nous le nom de votre entreprise sur Instagram. On vous montre une première idée avant que vous décidiez quoi que ce soit.</p><a class="btn" href="https://www.instagram.com/studiomeuse/" target="_blank" rel="noopener" data-en="Message us on Instagram">Nous écrire sur Instagram</a></div></section>
+<section id="exemples" style="--n:4" aria-label="Exemples / Examples"><div class="sc" id="sc"><div class="fen" id="fen"><img class="f0" alt=""><canvas id="fum" aria-hidden="true"></canvas><canvas id="voy" aria-hidden="true"></canvas>
+<div class="v v0"><span class="n">La Table d'Ondine</span><span class="me"><span data-en="Menu">La carte</span><span data-en="Wines">Les vins</span><span data-en="Book">Réserver</span></span><h3 data-en="Dinner is better by lamplight">On dîne mieux à la lueur des lampes</h3></div>
+<div class="v v1"><span class="n"><svg class="logo" viewBox="0 0 293 56" aria-hidden="true"><polygon points="34,14 116,5 116,16" fill="#fff"/><polygon points="18,30 110,21 110,33" fill="#d6d6d6"/><polygon points="4,46 100,37 100,50" fill="#8f8f8f"/><g transform="translate(138 50) scale(0.06)"><path d="M83.3 0.0V-535.5Q83.3 -633.7 141.9 -692.2Q200.4 -750.7 308.7 -750.7Q343.5 -750.7 377.5 -744.1Q411.5 -737.4 435.0 -723.1L387.8 -588.7Q375.8 -595.6 361.1 -600.2Q346.4 -604.8 330.6 -604.8Q301.3 -604.8 284.4 -587.5Q267.6 -570.2 267.6 -533.8V-495.4L273.3 -415.7V0.0ZM4.0 -379.9V-521.6H396.5V-379.9ZM427.4 0.0V-542.3H608.3V-383.8L580.7 -429.3Q605.1 -489.8 659.0 -520.5Q713.0 -551.1 789.6 -551.1V-379.9Q777.1 -381.6 767.3 -382.4Q757.5 -383.3 747.4 -383.3Q689.3 -383.3 653.3 -351.5Q617.4 -319.7 617.4 -248.5V0.0ZM1102.1 8.7Q1012.9 8.7 944.0 -27.2Q875.1 -63.3 835.4 -126.5Q795.8 -189.8 795.8 -271.5Q795.8 -353.5 835.5 -416.6Q875.2 -479.7 944.0 -515.4Q1012.8 -551.1 1102.1 -551.1Q1191.3 -551.1 1260.7 -515.4Q1330.0 -479.7 1369.1 -416.7Q1408.3 -353.6 1408.3 -271.5Q1408.3 -189.7 1369.2 -126.5Q1330.1 -63.3 1260.6 -27.2Q1191.2 8.7 1102.1 8.7ZM1102.1 -142.4Q1134.5 -142.4 1160.1 -157.3Q1185.7 -172.3 1200.8 -201.6Q1215.9 -230.9 1215.9 -271.5Q1215.9 -313.1 1200.8 -341.5Q1185.7 -370.0 1160.1 -384.9Q1134.5 -399.9 1102.2 -399.9Q1069.9 -399.9 1044.3 -384.9Q1018.7 -370.0 1003.5 -341.5Q988.2 -313.1 988.2 -271.5Q988.2 -230.9 1003.5 -201.6Q1018.7 -172.3 1044.3 -157.3Q1069.9 -142.4 1102.1 -142.4ZM1653.1 8.7Q1584.0 8.7 1518.3 -7.0Q1452.6 -22.7 1412.8 -47.1L1469.8 -176.8Q1507.6 -153.8 1558.6 -140.2Q1609.7 -126.6 1659.0 -126.6Q1706.5 -126.6 1725.2 -136.7Q1743.9 -146.8 1743.9 -164.4Q1743.9 -179.8 1726.6 -187.5Q1709.3 -195.1 1680.8 -199.2Q1652.3 -203.3 1618.2 -207.9Q1584.1 -212.6 1549.6 -221.4Q1515.2 -230.3 1486.7 -247.7Q1458.2 -265.1 1440.9 -294.8Q1423.6 -324.5 1423.6 -371.2Q1423.6 -422.6 1454.2 -463.0Q1484.7 -503.5 1543.7 -527.3Q1602.6 -551.1 1687.5 -551.1Q1745.3 -551.1 1803.6 -539.6Q1861.9 -528.1 1902.4 -505.4L1845.4 -375.7Q1804.9 -398.7 1765.0 -407.2Q1725.2 -415.7 1689.2 -415.7Q1641.3 -415.7 1621.4 -404.6Q1601.6 -393.5 1601.6 -377.6Q1601.6 -361.5 1618.9 -353.4Q1636.2 -345.2 1664.7 -340.8Q1693.1 -336.4 1727.2 -331.7Q1761.4 -327.1 1795.5 -317.9Q1829.6 -308.7 1858.1 -291.5Q1886.5 -274.3 1903.8 -244.7Q1921.2 -215.1 1921.2 -168.7Q1921.2 -119.4 1890.8 -79.0Q1860.4 -38.5 1800.7 -14.8Q1740.9 8.7 1653.1 8.7ZM2204.8 8.7Q2100.8 8.7 2043.1 -42.4Q1985.3 -93.7 1985.3 -198.0V-663.4H2175.3V-200.3Q2175.3 -170.6 2191.0 -154.2Q2206.7 -137.7 2232.3 -137.7Q2265.6 -137.7 2289.8 -155.2L2337.3 -22.4Q2312.5 -6.4 2277.6 1.1Q2242.6 8.7 2204.8 8.7ZM1906.0 -400.6V-542.3H2298.5V-400.6Z" fill="#fff"/><path d="M2450.4 8.7Q2402.2 8.7 2369.1 -23.0Q2336.1 -54.9 2336.1 -104.4Q2336.1 -155.0 2369.1 -185.6Q2402.2 -216.3 2450.4 -216.3Q2498.3 -216.3 2531.4 -185.6Q2564.4 -155.0 2564.4 -104.4Q2564.4 -54.9 2531.4 -23.0Q2498.3 8.7 2450.4 8.7Z" fill="#8f8f8f"/></g></svg></span><span class="me"><span data-en="Markets">Marchés</span><span data-en="Ranking">Classement</span><span>Terminal</span></span><div class="ce"><h3>Frost Trading</h3><q data-en="Bull markets are born on pessimism, grow on scepticism, mature on optimism and die on euphoria.">Les marchés haussiers naissent dans le pessimisme, grandissent dans le scepticisme, mûrissent dans l'optimisme et meurent dans l'euphorie.</q></div></div>
+<div class="v v2"><span class="n">Maison Vermeil</span><span class="me"><span data-en="Prices">Tarifs</span><span data-en="The shop">Le salon</span><span data-en="Opening hours">Horaires</span></span><h3 data-en="Take a seat, we do the rest">Prenez place, on s'occupe du reste</h3></div>
+<div class="v v3"><span class="n">MIRANCE</span><h3 data-en="First<br>collection">Première<br>collection</h3></div></div>
+<div class="bar"><div class="et" id="et"></div><a class="btn" id="voir" href="ondine/index.html"></a></div></div></section>
+<section class="prix" id="prix"><h2 data-en="One price, set before we start">Un prix, fixé avant de commencer</h2><div class="pr" id="pr"></div><p data-en="Your site is online in 7 days. Prices in euros, before tax. We work remotely, with clients from any country. You can stop the subscription with one month's notice, and the site stays yours.">Votre site est en ligne en 7 jours. Prix en euros, hors taxes. Nous travaillons à distance, avec des clients de tous pays. Vous pouvez arrêter l'abonnement avec un mois de préavis, et le site reste à vous.</p></section>
+<section class="nom" id="nom"><div><h2 data-en="Write your name on the water">Écrivez votre nom sur l'eau</h2><output class="gros" id="gros"></output><form id="fo"><label class="ch"><input id="in" maxlength="22" autocomplete="organization" spellcheck="false" aria-label="Le nom de votre commerce / Your business name"><button class="btn" id="ok"></button></label><p id="ms" aria-live="polite"></p></form></div></section>
 </main>
-<footer><span>Studio Meuse</span><a href="https://www.instagram.com/studiomeuse/" target="_blank" rel="noopener">Instagram @studiomeuse</a><small data-en="Photos: Anurag Jamwal, Joseph Sung, Mustafa Sheikhmouss and Bailey Alexander, on Unsplash">Photos : Anurag Jamwal, Joseph Sung, Mustafa Sheikhmouss et Bailey Alexander, sur Unsplash</small></footer>
-<script src="meuse.js?v=3"></script>
+<footer><span>Studio Meuse</span><a href="https://www.instagram.com/studiomeuse/" target="_blank" rel="noopener">Instagram @studiomeuse</a><small data-en="La Table d'Ondine and Maison Vermeil are fictional. Frost Trading and Mirance are our own projects. Photos: Anurag Jamwal, Joseph Sung and Mustafa Sheikhmouss, on Unsplash">La Table d'Ondine et Maison Vermeil sont fictives. Frost Trading et Mirance sont nos propres projets. Photos : Anurag Jamwal, Joseph Sung et Mustafa Sheikhmouss, sur Unsplash</small></footer>
+<script src="eau.js?v=4"></script><script src="fumee.js?v=1"></script><script src="voyage.js?v=1"></script>
 <script>
 {
-const $=i=>document.getElementById(i);
-const X=[["ondine","La Table d'Ondine","Restaurant, Lyon","Restaurant, Lyon","On avance dans la salle avant même d'avoir réservé.","You step into the room before you have even booked.","#2b120a","#fbeede"],["vermeil","Maison Vermeil","Barbier, Lyon","Barber, Lyon","Le fauteuil vous attend, et la réservation est juste à côté.","The chair is waiting, and booking is right next to it.","#1a1a26","#f0cd84"],["ormeau","Atelier Ormeau","Menuisier, Namur","Joiner, Namur","L'outil et les copeaux d'abord, puis la demande de devis.","The plane and the shavings first, then the quote request.","#d8bf9f","#25160f"],["","Mirance","Boutique en ligne, notre propre projet","Online shop, our own project","Un sac qui s'ouvre dès l'arrivée, le choix du cuir et de la couleur.","A bag that opens as you arrive, with a choice of leather and colour.","#25352e","#eef0e8"]];
+const $=i=>document.getElementById(i),R=document.documentElement,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const P=[["Essentiel","Essential","390","49",["Site d'une page en deux langues","Fiche Google optimisée","Hébergement compris","Une modification par mois"],["One-page site in two languages","Improved Google listing","Hosting included","One change a month"]],["Pro","Pro","690","89",["Site complet en deux langues","Réservation ou devis en ligne","Référencement local","Rapport mensuel"],["Full site in two languages","Online booking or quotes","Local search setup","Monthly report"]],["Boutique","Shop","1 290","129",["Boutique Shopify en deux langues","Paiements configurés","Mise à jour des produits"],["Shopify store in two languages","Payments set up","Product updates"]]];
-const S=[["Jour 1","Day 1","Vous envoyez vos infos","You send your details","Horaires, prix, photos et logo, simplement par message.","Hours, prices, photos and logo, simply by message."],["Jours 2 et 3","Days 2 and 3","Vous voyez une première version","You see a first version","Sur votre téléphone et votre ordinateur.","On your phone and your computer."],["Jours 4 à 6","Days 4 to 6","On ajuste ensemble","We adjust it together","Deux séries de modifications sont comprises.","Two rounds of changes are included."],["Jour 7","Day 7","Il est en ligne","It is live","Sur votre propre nom de domaine.","On your own domain name."]];
-const EL=[...document.querySelectorAll("[data-en]")];EL.forEach(e=>e.dataset.fr=e.innerHTML);let L="fr";const t=(f,e)=>L=="en"?e:f;
-let clean=[];
-const draw=()=>{clean.forEach(f=>f());clean=[];
- $("exs").innerHTML=X.map((x,i)=>`<article class="ex" style="--b:${x[6]};--c:${x[7]}"><div><h3>${x[1]}</h3><p class="m">${t(x[2],x[3])}</p><p class="l">${t(x[4],x[5])}</p>${x[0]?`<a class="btn" href="${x[0]}/index.html?lang=${L}">${t("Voir l'accueil","See the home page")}</a>`:""}</div><div class="scr" data-i="${i}"><img src="img/${x[0]||"mirance"}.${x[0]?"webp":"jpg"}" alt="${t("Page d'accueil de","Home page of")} ${x[1]}" loading="lazy">${x[0]?`<img class="tel" src="img/${x[0]}-tel.webp" alt="" loading="lazy">`:""}</div></article>`).join("");
- $("pr").innerHTML=P.map(p=>`<div><h3>${t(p[0],p[1])}</h3><strong>${t(p[2]+" €","€"+p[2].replace(" ",","))}</strong><span>${t(`puis ${p[3]} € par mois`,`then €${p[3]} a month`)}</span><ul>${t(p[4],p[5]).map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
- $("st").innerHTML=S.map(s=>`<li><b>${t(s[0],s[1])}</b><div><h3>${t(s[2],s[3])}</h3><p>${t(s[4],s[5])}</p></div></li>`).join("");
- if(matchMedia("(min-width:861px) and (hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll(".scr").forEach(b=>{const x=X[b.dataset.i];if(!x[0])return;let f;const fit=()=>{if(f)f.style.transform=`scale(${b.clientWidth/1440})`};
-  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!f){f=document.createElement("iframe");f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.title=x[1];f.src=`${x[0]}/index.html?lang=${L}`;b.insertBefore(f,b.children[1]);fit();f.onload=()=>setTimeout(()=>f&&f.classList.add("on"),500)}else if(!e[0].isIntersecting&&f){f.remove();f=null}},{threshold:.35});io.observe(b);addEventListener("resize",fit);clean.push(()=>{io.disconnect();removeEventListener("resize",fit)})});
-};
-const set=l=>{L=l;document.documentElement.lang=l;EL.forEach(e=>e.innerHTML=l=="en"?e.dataset.en:e.dataset.fr);$("lfr").setAttribute("aria-pressed",l=="fr");$("len").setAttribute("aria-pressed",l=="en");draw();try{localStorage.setItem("sm-lang",l)}catch(e){}};
+const N=[["La Table d'Ondine","restaurant","restaurant","ondine"],["Frost Trading","application","app","frost"],["Maison Vermeil","barbier","barber","vermeil"],["Mirance","boutique en ligne","online shop",""]];
+const S=[{dir:"ondine/",pp:[.455,.27],fx:[.5,.46],fm:[.4,.5],f:6,z:.5},{},{dir:"vermeil/",pp:[.40,.5],fx:[.12,.62],fm:[.40,.6],m:1.34,f:4,z:.30},{dir:"sac/",pp:[.635,.52],fx:[.5,.56],fm:[.63,.56],f:4,z:.34}];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches,EL=[...document.querySelectorAll("[data-en]")];EL.forEach(e=>e.dataset.fr=e.innerHTML);let L="fr",pl=-1,cur=-1;const t=(f,e)=>L=="en"?e:f;
+const voy=Voyage($("voy"),S),fum=Fumee($("fum"),{on:false}),ex=$("exemples"),sc=$("sc"),fen=$("fen"),vs=[...document.querySelectorAll(".v")],f0=fen.querySelector(".f0");
+if(!voy)f0.style.opacity=1;
+$("et").innerHTML=N.map((n,i)=>`<button data-i="${i}"><i></i>${n[0]}</button>`).join("");const et=[...$("et").children];
+const V=()=>innerHeight*1.35,E0=()=>innerHeight*.0;
+et.forEach((b,i)=>b.onclick=()=>scrollTo({top:ex.offsetTop+(i+.22)*V(),behavior:still?"auto":"smooth"}));
+let mx=0,my=0,x=0,y=0,lp=-9;if(!still&&matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const lien=()=>{const n=N[Math.max(0,cur)];$("voir").hidden=!n[3];if(n[3])$("voir").href=n[3]+"/index.html?lang="+L;$("voir").textContent=t("Voir cet accueil","See this home page")};
+let defaut=()=>t("Et vous ?","And you?");
+const tick=()=>{const H=innerHeight,Y=scrollY,a=ex.offsetTop,b=a+ex.offsetHeight-H,p=cl((Y-a)/V(),0,3.9999),ap=cl((Y-a+H)/H);
+ /* la fenetre s'agrandit en montant */
+ const g=1-ss(.12,1,ap);fen.style.setProperty("--a",g*15+"%");fen.style.setProperty("--b",g*21+"%");fen.style.setProperty("--r",g*40+"px");sc.classList.toggle("plein",Y>=a-2&&p<3.72);
+ const vu=ap>0&&Y<b+H;x+=(mx-x)*.06;y+=(my-y)*.06;const bouge=Math.abs(mx-x)+Math.abs(my-y)>.0015;
+ if(vu){const i=Math.floor(p),u=p-i;if(i!==cur){cur=i;et.forEach((e,k)=>k==i?e.setAttribute("aria-current","true"):e.removeAttribute("aria-current"));lien()}
+  if(Math.abs(p-lp)>1e-5||bouge||(voy&&voy.sale)){lp=p;if(voy)voy.draw(p,x,y);else{const n=["ondine/c.webp","img/frost.webp","vermeil/c.webp","sac/c.webp"][i];if(f0.getAttribute("src")!==n)f0.src=n}
+   vs.forEach((v,k)=>{const d=p-k,o=(k==0?1:ss(-.16,.02,d))*(1-ss(.52,.72,d));v.style.opacity=o;v.style.visibility=o>.01?"visible":"hidden";v.style.transform=still?"":`scale(${1+Math.max(-.12,d)*.16})`});
+   et.forEach((e,k)=>e.firstChild.style.setProperty("--k",cl(p-k)))}
+  const fv=p>.66&&p<2;$("fum").style.visibility=fv&&fum?"visible":"hidden";fum&&fum.actif(fv)}
+ else fum&&fum.actif(false);
+ /* l'eau */
+ const no=$("nom").offsetTop,q=(Y-no+H)/H,apres=Y>a+H,fin=q>.35;
+ if(window.Eau)Eau.set(apres?{mot:fin?(nom()||defaut()):"M",o:fin?1:0,he:0,nu:1,la:fin?.8:.26,vu:Y>b-H*.55}:{mot:"M",o:1-ss(.12,.62,Y/H),he:1-ss(.2,.9,Y/H),nu:0,la:.85,vu:Y<a});
+ R.style.setProperty("--nu",apres?1:0);requestAnimationFrame(tick)};
+const nom=()=>$("in").value.trim();
+const msg=()=>{const n=nom(),p=pl<0?"":t(` La formule ${P[pl][0]} m'intéresse.`,` I am interested in the ${P[pl][1]} plan.`);return t(`Bonjour, mon commerce s'appelle ${n||"..."}.${p} Vous me montrez une idée ?`,`Hello, my business is called ${n||"..."}.${p} Can you show me an idea?`)};
+const maj=()=>{$("gros").textContent=nom()||defaut();$("ms").textContent=nom()?msg():t("Tapez le nom de votre commerce, puis envoyez-le-nous. On vous montre une idée avant que vous décidiez.","Type the name of your business, then send it to us. We show you an idea before you decide.")};
+$("in").oninput=maj;
+$("fo").onsubmit=async e=>{e.preventDefault();if(!nom()){$("in").focus();return}let c=false;const w=window.open("https://ig.me/m/studiomeuse","_blank","noopener");try{await navigator.clipboard.writeText(msg());c=true}catch(e){}$("ms").textContent=c?t("Message copié : collez-le dans la conversation Instagram qui vient de s'ouvrir.","Message copied: paste it into the Instagram conversation that just opened."):msg()};
+const draw=()=>{$("pr").innerHTML=P.map((p,i)=>`<button aria-pressed="${i==pl}"><b>${t(p[0],p[1])}</b><strong>${t(p[2]+" €","€"+p[2].replace(" ",","))}</strong><span>${t(`puis ${p[3]} € par mois`,`then €${p[3]} a month`)}</span><em>${t(p[4],p[5]).join("<br>")}</em></button>`).join("");
+ [...$("pr").children].forEach((b,i)=>b.onclick=()=>{pl=pl==i?-1:i;[...$("pr").children].forEach((c,k)=>c.setAttribute("aria-pressed",k==pl));maj()});$("in").placeholder=t("Le nom de votre commerce","Your business name");$("ok").textContent=t("Nous l'envoyer","Send it to us");lien();maj()};
+const set=l=>{L=l;R.lang=l;EL.forEach(e=>e.innerHTML=l=="en"?e.dataset.en:e.dataset.fr);$("lfr").setAttribute("aria-pressed",l=="fr");$("len").setAttribute("aria-pressed",l=="en");draw();try{localStorage.setItem("sm-lang",l)}catch(e){}};
 $("lfr").onclick=()=>set("fr");$("len").onclick=()=>set("en");let l0=(navigator.language||"fr").startsWith("fr")?"fr":"en";try{l0=localStorage.getItem("sm-lang")||l0}catch(e){}set(l0);
+if(!document.createElement("canvas").getContext("webgl"))R.classList.add("nogl");
+document.fonts&&document.fonts.load("800 40px SG");if(voy){voy.load(0);setTimeout(()=>voy.load(2),2500)}
+requestAnimationFrame(tick);window.__tick=tick;
 }
 </script>
 </body>
