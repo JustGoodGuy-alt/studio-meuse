@@ -75,8 +75,8 @@ footer{padding:24px var(--p);display:flex;flex-wrap:wrap;gap:8px 34px;font-size:
 {
 const $=i=>document.getElementById(i),R=document.documentElement,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const P=[["Essentiel","Essential","390","49",["Site d'une page en deux langues","Fiche Google optimisée","Hébergement compris","Une modification par mois"],["One-page site in two languages","Improved Google listing","Hosting included","One change a month"]],["Pro","Pro","690","89",["Site complet en deux langues","Réservation ou devis en ligne","Référencement local","Rapport mensuel"],["Full site in two languages","Online booking or quotes","Local search setup","Monthly report"]],["Boutique","Shop","1 290","129",["Boutique Shopify en deux langues","Paiements configurés","Mise à jour des produits"],["Shopify store in two languages","Payments set up","Product updates"]]];
-const N=[["La Table d'Ondine","restaurant","restaurant","ondine"],["Frost Trading","application","app","frost"],["Maison Vermeil","barbier","barber","vermeil"],["Mirance","boutique en ligne","online shop",""]];
-const S=[{dir:"ondine/",pp:[.455,.27],fx:[.5,.46],fm:[.4,.5],f:6,z:.5},{},{dir:"vermeil/",pp:[.40,.5],fx:[.12,.62],fm:[.40,.6],m:1.34,f:4,z:.30},{dir:"sac/",pp:[.635,.52],fx:[.5,.56],fm:[.63,.56],f:4,z:.34}];
+const N=[["La Table d'Ondine","restaurant","restaurant","ondine"],["Frost Trading","application","app","frost"],["Maison Vermeil","barbier","barber","vermeil"],["Mirance","boutique en ligne","online shop","mirance"]];
+const S=[{dir:"ondine/",pp:[.455,.27],fx:[.5,.46],fm:[.4,.5],f:6,z:.5},{},{dir:"vermeil/",pp:[.40,.5],fx:[.12,.62],fm:[.40,.6],m:1.34,f:4,z:.30},{dir:"mirance/",pp:[.635,.52],fx:[.5,.56],fm:[.63,.56],f:4,z:.34}];
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches,EL=[...document.querySelectorAll("[data-en]")];EL.forEach(e=>e.dataset.fr=e.innerHTML);let L="fr",pl=-1,cur=-1;const t=(f,e)=>L=="en"?e:f;
 const voy=Voyage($("voy"),S),fum=Fumee($("fum"),{on:false}),ex=$("exemples"),sc=$("sc"),fen=$("fen"),vs=[...document.querySelectorAll(".v")],f0=fen.querySelector(".f0");
 if(!voy)f0.style.opacity=1;
@@ -91,7 +91,7 @@ const tick=()=>{const H=innerHeight,Y=scrollY,a=ex.offsetTop,b=a+ex.offsetHeight
  const g=1-ss(.12,1,ap);fen.style.setProperty("--a",g*15+"%");fen.style.setProperty("--b",g*21+"%");fen.style.setProperty("--r",g*40+"px");sc.classList.toggle("plein",Y>=a-2&&p<3.72);
  const vu=ap>0&&Y<b+H;x+=(mx-x)*.06;y+=(my-y)*.06;const bouge=Math.abs(mx-x)+Math.abs(my-y)>.0015;
  if(vu){const i=Math.floor(p),u=p-i;if(i!==cur){cur=i;et.forEach((e,k)=>k==i?e.setAttribute("aria-current","true"):e.removeAttribute("aria-current"));lien()}
-  if(Math.abs(p-lp)>1e-5||bouge||(voy&&voy.sale)){lp=p;if(voy)voy.draw(p,x,y);else{const n=["ondine/c.webp","img/frost.webp","vermeil/c.webp","sac/c.webp"][i];if(f0.getAttribute("src")!==n)f0.src=n}
+  if(Math.abs(p-lp)>1e-5||bouge||(voy&&voy.sale)){lp=p;if(voy)voy.draw(p,x,y);else{const n=["ondine/c.webp","img/frost.webp","vermeil/c.webp","mirance/c.webp"][i];if(f0.getAttribute("src")!==n)f0.src=n}
    vs.forEach((v,k)=>{const d=p-k,o=(k==0?1:ss(-.16,.02,d))*(1-ss(.52,.72,d));v.style.opacity=o;v.style.visibility=o>.01?"visible":"hidden";v.style.transform=still?"":`scale(${1+Math.max(-.12,d)*.16})`});
    et.forEach((e,k)=>e.firstChild.style.setProperty("--k",cl(p-k)))}
   const fv=p>.66&&p<2;$("fum").style.visibility=fv&&fum?"visible":"hidden";fum&&fum.actif(fv)}
@@ -115,6 +115,7 @@ const set=l=>{L=l;R.lang=l;EL.forEach(e=>e.innerHTML=l=="en"?e.dataset.en:e.data
 $("lfr").onclick=()=>set("fr");$("len").onclick=()=>set("en");let l0=(navigator.language||"fr").startsWith("fr")?"fr":"en";try{l0=localStorage.getItem("sm-lang")||l0}catch(e){}set(l0);
 if(!document.createElement("canvas").getContext("webgl"))R.classList.add("nogl");
 document.fonts&&document.fonts.load("800 40px SG");if(voy){voy.load(0);setTimeout(()=>voy.load(2),2500)}
+const aller=()=>{const m=/^#ex-([1-4])$/.exec(location.hash);if(m){voy&&voy.load(m[1]-1);scrollTo({top:ex.offsetTop+(m[1]-1+.24)*V(),behavior:"instant"});history.replaceState(null,"",location.pathname+location.search)}};aller();addEventListener("hashchange",aller);
 requestAnimationFrame(tick);window.__tick=tick;
 }
 </script>
