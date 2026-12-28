@@ -1,5 +1,5 @@
 /* Les lignes du logo, posees sur une vraie eau */
-(cv=>{const g=cv.getContext("webgl",{antialias:false});if(!g)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(cv=>{const g=cv.getContext("webgl",{antialias:false});if(!g){const i=cv.previousElementSibling;i.src=innerWidth/innerHeight<.95?"img/eau-tel.webp":"img/eau.webp";return}const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,35713))console.warn(g.getShaderInfoLog(x));return x};const P=g.createProgram();
 g.attachShader(P,sh(35633,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
 g.attachShader(P,sh(35632,`precision highp float;uniform sampler2D i;uniform vec2 r,m;uniform float t,o,ph;
