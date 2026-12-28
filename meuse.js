@@ -1,5 +1,5 @@
 /* Les lignes du logo, posees sur une vraie eau */
-(cv=>{const g=cv.getContext("webgl",{antialias:false});if(!g){const i=cv.previousElementSibling;i.src=innerWidth/innerHeight<.95?"img/eau-tel.webp":"img/eau.webp";return}const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(cv=>{const secours=()=>{const i=cv.previousElementSibling;i.src=innerWidth/innerHeight<.95?"img/eau-tel.webp":"img/eau.webp"};const g=cv.getContext("webgl",{antialias:false});if(!g)return secours();const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,35713))console.warn(g.getShaderInfoLog(x));return x};const P=g.createProgram();
 g.attachShader(P,sh(35633,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
 g.attachShader(P,sh(35632,`precision highp float;uniform sampler2D i;uniform vec2 r,m;uniform float t,o,ph;
@@ -32,7 +32,7 @@ void main(){vec2 u=gl_FragCoord.xy/r;u.y=1.-u.y;float va=r.x/r.y,ia=1920./992.;
  c=mix(c,l.rgb,clamp(l.a,0.,1.));
  float sh=ph>.5?smoothstep(.62,.0,u.y)*.55:smoothstep(.62,.0,u.x)*.62;c=mix(c,vec3(.075,.035,.15),sh);c=mix(c,vec3(.09,.05,.22),smoothstep(.93,1.02,u.y)*.75);
  c+=(h(gl_FragCoord.xy+t)-.5)*.018;gl_FragColor=vec4(c,1.);}`));
-g.bindAttribLocation(P,0,"a");g.linkProgram(P);g.useProgram(P);g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,5126,false,0,0);
+g.bindAttribLocation(P,0,"a");g.linkProgram(P);if(!g.getProgramParameter(P,35714))return secours();g.useProgram(P);g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,5126,false,0,0);
 const U=n=>g.getUniformLocation(P,n),ur=U("r"),um=U("m"),ut=U("t"),uo=U("o"),up=U("ph");
 const im=new Image;im.onload=()=>{g.bindTexture(3553,g.createTexture());g.texImage2D(3553,0,6407,6407,5121,im);for(const [a,b] of [[10242,33071],[10243,33071],[10241,9729],[10240,9729]])g.texParameteri(3553,a,b);
 let W,H,ph,q=Math.min(devicePixelRatio||1,1.5),mx=9,my=9,x=9,y=9,vis=true,t0=performance.now(),slow=0,last=0;
