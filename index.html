@@ -1,97 +1,102 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<title>Studio Meuse</title>
-  <meta name="trustpilot-one-time-domain-verification-id" content="5a11aaed-b330-447b-8a94-81825c904d92"/>
-<link rel="icon" href="img/logo.png">
-<meta name="claude:search" content="Portfolio d'une petite agence web, Studio Meuse. Trois sites d'exemple pour un salon de coiffure, un restaurant et un chauffagiste, plus une boutique en ligne, montrés sur ordinateur et téléphone, avec les formules, les prix et le déroulement. Page en français et en anglais, fond violet avec lignes d'eau orange.">
-<meta name="description" content="Des sites clairs pour les petites entreprises, dans votre langue et à prix fixe.">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Studio Meuse | Sites web pour restaurants, salons et artisans</title>
+<link rel="canonical" href="https://studiomeuse.github.io/">
+<meta property="og:title" content="Studio Meuse"><meta property="og:description" content="Des sites qui donnent envie d'entrer, pour les restaurants, salons, artisans et petits commerces."><meta property="og:type" content="website"><meta property="og:url" content="https://studiomeuse.github.io/"><meta property="og:image" content="https://studiomeuse.github.io/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="trustpilot-one-time-domain-verification-id" content="5a11aaed-b330-447b-8a94-81825c904d92"/>
+<meta name="description" content="Des sites qui donnent envie d'entrer, pour les restaurants, salons, artisans et petits commerces. En ligne en 7 jours, à prix fixe.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" as="image" href="img/meuse.webp">
 <style>
-:root{color-scheme:light;--y:#2a1a5e;--k:#20143f;--w:#fff;--g:#5a5470;--o:#ffa663}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--w);color:var(--k);font:17px/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-.in{max-width:1240px;margin:auto;padding:0 24px}
-h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4vw,48px)}p{margin:0;max-width:60ch}a{color:inherit}img{display:block;width:100%}
-.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--k);color:#fff;font-weight:700;text-decoration:none}
-:focus-visible{outline:3px solid #1240d6;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
-
-<style>
-.top{background:var(--y) url(img/eau.svg) center/cover;color:#fff3e6;overflow:hidden}.top .b{background:var(--o);color:var(--k)}.top :focus-visible{outline-color:#fff}.nav b{display:flex;align-items:center;gap:12px}.nav b img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px #ffa66399}
-.nav{display:flex;align-items:center;gap:28px;height:76px;font-weight:500}.nav b{font-size:21px;font-weight:800;margin-right:auto}.nav a{text-decoration:none;padding:10px 0}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:32px}
-.hero h1{font-size:clamp(40px,5.2vw,68px)}.hero p{font-size:19px;margin:22px 0 28px}.hero>div:first-child{padding-bottom:64px}
-.tel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-self:end}
-.tel img{border-radius:22px 22px 0 0;border:6px solid var(--k);border-bottom:0;aspect-ratio:390/700;object-fit:cover;object-position:top}
-.tel{align-items:end}.tel img:nth-child(1){aspect-ratio:390/610}.tel img:nth-child(3){aspect-ratio:390/655}
-.lg button{font:700 15px "Schibsted Grotesk",Arial,sans-serif;background:none;border:0;color:inherit;min-width:44px;min-height:44px;cursor:pointer}.lg button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-@media(max-width:820px){.nav a:not(.k){display:none}.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div:first-child{padding-bottom:36px}.tel{gap:8px}.tel img{border-width:4px;border-radius:14px 14px 0 0}}
+@font-face{font-family:SG;src:url(fonts/sg.woff2);font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--nuit:#170d38;--vio:#2a1a5e;--or:#ffa663;--co:#ff6f6b;--ink:#1c1238;--mid:#5d5673;--p:clamp(20px,4.4vw,72px);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:#fff;font:400 18px/1.5 SG,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}p,h1,h2,h3{margin:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:99px;background:var(--or);color:var(--nuit);font-weight:700;transition:background .3s,transform .4s var(--e)}.btn:hover{background:#ffbd8a;transform:translateY(-2px)}
+/* accueil */
+.top{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.top>img,.top>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.top>canvas{opacity:0;transition:opacity .4s}.top>canvas.on{opacity:1}
+nav{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);padding:clamp(16px,2.2vw,30px) var(--p);font-weight:500}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:700;font-size:21px;letter-spacing:-.03em;white-space:nowrap}.logo img{width:44px;height:44px;border-radius:50%}
+nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:6px}
+.lg button{min-height:44px;padding:0 9px;border:0;background:none;opacity:.65;font-weight:600}.lg [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.txt{position:absolute;z-index:1;left:var(--p);bottom:clamp(40px,8svh,90px);width:min(47%,780px)}
+h1{font-size:clamp(50px,min(6.7vw,12.6svh),122px)}
+.txt p{max-width:33ch;margin:26px 0 32px;font-size:clamp(18px,1.45vw,22px);line-height:1.45}
+/* exemples */
+.intro{padding:clamp(90px,11vw,180px) var(--p) clamp(50px,6vw,90px);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;align-items:end}
+h2{font-size:clamp(46px,7vw,124px)}.intro p{color:#cfc6ea;max-width:36ch}
+.ex{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;border-radius:34px 34px 0 0;background:var(--b);color:var(--c);display:grid;grid-template-columns:minmax(290px,3.4fr) minmax(0,9fr);gap:clamp(24px,3.6vw,64px);align-items:center;padding-left:var(--p)}
+.ex h3{font-size:clamp(38px,4vw,70px)}.ex .m{margin:12px 0 22px;opacity:.8}.ex .l{max-width:30ch;margin-bottom:30px}
+.ex .btn{background:var(--c);color:var(--b)}.ex .btn:hover{background:var(--c)}
+.scr{position:relative;align-self:center;width:calc(100% + 5vw);aspect-ratio:16/10;max-height:86svh;border-radius:18px 0 0 18px;overflow:hidden;box-shadow:0 50px 100px -30px #0009,0 0 0 1px #ffffff1f;background:#0002}
+.scr>img{width:100%;height:100%;object-fit:cover;object-position:0 0}.scr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s;pointer-events:none}.scr iframe.on{opacity:1}
+.scr>.tel{display:none}
+/* prix */
+.prix{position:relative;background:#fff;color:var(--ink);border-radius:34px 34px 0 0;padding:clamp(80px,10vw,170px) var(--p) clamp(70px,8vw,130px)}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,60px);margin:clamp(44px,6vw,100px) 0 44px}
+.pr>div{border-top:3px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;align-items:flex-start}.pr h3{font-size:clamp(25px,2.1vw,34px)}
+.pr strong{display:block;margin:26px 0 12px;font-weight:700;font-size:clamp(60px,8vw,144px);line-height:.8;letter-spacing:-.075em;white-space:nowrap;background:linear-gradient(#ff9d4f,#f4525f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .06em .06em 0}
+.pr span{font-weight:600;font-size:20px}.pr ul{width:100%;list-style:none;margin:20px 0 0;padding:0;color:var(--mid)}.pr li{padding:9px 0;border-top:1px solid #e6e1f1}.pr li:first-child{border:0}
+.prix>p{max-width:68ch;color:var(--mid)}
+/* deroulement */
+.suite{background:var(--vio);padding:clamp(80px,10vw,170px) var(--p)}
+.st{list-style:none;margin:clamp(50px,7vw,110px) 0 0;padding:0;display:grid;grid-template-columns:1fr 2fr 3fr 1fr;border-radius:14px;overflow:hidden}
+.st li{padding:22px clamp(14px,1.6vw,26px) 34px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;color:var(--nuit)}
+.st li:nth-child(1){background:#ffc184}.st li:nth-child(2){background:#ffa663}.st li:nth-child(3){background:#ff8a67}.st li:nth-child(4){background:#ff6f6b}
+.st b{font-weight:700;font-size:18px}.st h3{font-size:clamp(23px,2vw,33px);line-height:1.04;margin-bottom:10px}.st p{font-size:17px;line-height:1.4;max-width:30ch}
+/* fin */
+.end{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;overflow:hidden;padding:clamp(80px,10vw,150px) var(--p)}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.end:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#170d38d9,#170d3800 70%)}.end div{position:relative;z-index:1;max-width:min(50%,760px)}.end p{max-width:38ch;margin:24px 0 32px;font-size:20px}
+footer{padding:26px var(--p);display:flex;flex-wrap:wrap;gap:10px 34px;font-size:15px;color:#cfc6ea}footer span{margin-right:auto}footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){
+ nav a:not(.logo){display:none}.txt{top:92px;bottom:auto;width:auto;right:var(--p)}h1{font-size:clamp(46px,13.6vw,76px)}.txt p{margin:14px 0 20px;max-width:30ch}
+ .intro,.pr{grid-template-columns:minmax(0,1fr)}
+ .ex{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:22px;padding:34px 0 0 var(--p);min-height:0}.ex h3{font-size:42px}.ex .m{margin:6px 0 10px}.ex .l{margin-bottom:16px;padding-right:var(--p);font-size:17px;line-height:1.4}.ex .btn{min-height:50px;padding:0 22px}
+ .scr{width:calc(100% - var(--p));aspect-ratio:auto;height:min(118vw,calc(100svh - 270px));max-height:none;margin-top:4px;border-radius:16px;align-self:start}.scr>img{object-position:62% 0}.scr iframe{display:none}.scr>.tel{display:block;position:absolute;inset:0;object-position:50% 0}
+ .pr{gap:54px}.st{grid-template-columns:minmax(0,1fr)}.st li{min-height:0;gap:12px;padding:20px 20px 24px}
+ .end{align-items:flex-start;min-height:760px}.end div{max-width:none}.end>img{object-position:60% 50%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
-<header class="top"><div class="in nav"><b><img src="img/logo.png" alt="">Studio Meuse</b><a href="#exemples">Exemples</a><a href="#prix">Prix</a><a href="#suite">Déroulement</a><span class="lg" role="group" aria-label="Langue / Language"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button></span></div>
-<div class="in hero"><div>
-<h1>Un site clair, pour que vos clients vous trouvent et réservent.</h1>
-<p>Nous créons des sites pour les salons, restaurants, artisans et indépendants. Dans votre langue, à prix fixe, où que vous soyez.</p>
-<a class="b" href="#exemples">Voir les exemples</a></div>
-<div class="tel"><img src="img/coiffeur-tel.jpg" alt="Site du salon Maison Orsel sur téléphone"><img src="img/restaurant-tel.jpg" alt="Site du Bistrot des Quais sur téléphone"><img src="img/chauffagiste-tel.jpg" alt="Site de Verbeke Chauffage sur téléphone"></div>
-</div></header>
-
-<style>
-#exemples{padding:88px 0}
-#exemples .note{color:var(--g);margin:14px 0 56px}
-.ex{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:80px}
-.ex:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.ex:nth-of-type(even) .im{order:2}.ex:last-child{margin-bottom:0}
-.im{display:block;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 #0002,0 24px 50px #00000026}
-.ex h3{font-size:32px;margin-bottom:6px}.ex .m{color:var(--g)}.ex ul{padding:0;list-style:none;margin:20px 0 26px}.ex li{padding:10px 0;border-top:1px solid #ddd}
-@media(max-width:820px){#exemples{padding:60px 0}.ex,.ex:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:60px}.ex:nth-of-type(even) .im{order:0}}
-</style>
-<section id="exemples"><div class="in"><h2>Quatre exemples, quatre styles</h2>
-<p class="note">Ce sont des démonstrations : les trois premières entreprises sont fictives. Votre site aura vos textes, vos photos et vos couleurs.</p>
-<article class="ex"><a class="im" href="coiffeur/index.html"><img src="img/coiffeur.jpg" alt="Page d'accueil du salon Maison Orsel, en noir et blanc"></a><div><h3>Maison Orsel</h3><p class="m">Salon de coiffure, Paris</p><ul><li>Demande de rendez-vous par prestation et par coiffeur</li><li>Tarifs lisibles d'un coup d'œil</li><li>« Ouvert » ou « fermé » affiché selon l'heure</li></ul><a class="b" href="coiffeur/index.html">Visiter le site</a></div></article>
-<article class="ex"><a class="im" href="restaurant/index.html"><img src="img/restaurant.jpg" alt="Page d'accueil du Bistrot des Quais, en bordeaux"></a><div><h3>Bistrot des Quais</h3><p class="m">Restaurant, Lyon</p><ul><li>Carte et prix directement sur la page, sans PDF</li><li>Réservation : jour, heure et nombre de personnes</li><li>Horaires et accès faciles à trouver</li></ul><a class="b" href="restaurant/index.html">Visiter le site</a></div></article>
-<article class="ex"><a class="im" href="chauffagiste/index.html"><img src="img/chauffagiste.jpg" alt="Page d'accueil de Verbeke Chauffage, en bleu"></a><div><h3>Verbeke Chauffage</h3><p class="m">Artisan, Bruxelles</p><ul><li>Bouton d'appel toujours visible sur téléphone</li><li>Demande de devis avec le quartier et le problème</li><li>Services et prix de départ expliqués</li></ul><a class="b" href="chauffagiste/index.html">Visiter le site</a></div></article>
-<article class="ex"><div class="im"><img src="img/mirance.jpg" alt="Page d'accueil de Mirance, un sac ouvert à l'intérieur rouge"></div><div><h3>Mirance</h3><p class="m">Boutique en ligne, notre propre projet</p><ul><li>Produit animé dès l'ouverture de la page</li><li>Choix du cuir et de la couleur</li><li>Panier et pages de marque</li></ul></div></article>
-</div></section>
-
-<style>
-#prix{background:var(--k);color:#fff;padding:88px 0}
-.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px}
-.pr div{padding:28px;border-top:1px solid #555}.pr .hi{background:var(--o);color:var(--k);border-color:var(--o);border-radius:12px}
-.pr h3{font-size:22px}.pr strong{display:block;font-size:48px;letter-spacing:-.03em;line-height:1.1;margin-top:14px}.pr span{display:block;font-weight:500;margin-bottom:16px}
-#prix>.in>p{color:#c9c7c0;margin-top:28px}
-@media(max-width:820px){#prix{padding:60px 0}.pr{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="prix"><div class="in"><h2>Des prix fixes, connus avant de commencer</h2><div class="pr">
-<div><h3>Essentiel</h3><strong>390 €</strong><span>puis 49 € par mois</span><p>Site d'une page en deux langues, fiche Google optimisée, hébergement et une modification par mois.</p></div>
-<div class="hi"><h3>Pro</h3><strong>690 €</strong><span>puis 89 € par mois</span><p>Site complet en deux langues, réservation ou devis en ligne, référencement local et rapport mensuel.</p></div>
-<div><h3>Boutique</h3><strong>1 290 €</strong><span>puis 129 € par mois</span><p>Boutique Shopify en deux langues, paiements configurés et mise à jour des produits.</p></div>
-</div><p>Prix en euros, hors taxes. Nous travaillons à distance et acceptons des clients de tous pays. Vous pouvez arrêter l'abonnement avec un mois de préavis, et le site reste à vous.</p></div></section>
-
-<style>
-#suite{padding:88px 0}.st{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.st li{border-top:6px solid var(--o);padding-top:18px}.st h3{font-size:21px;margin-bottom:8px}
-.end{background:var(--o);padding:72px 0}.end p{font-size:19px;margin-top:16px}
-footer{padding:28px 0;font-size:14px;color:var(--g)}
-@media(max-width:820px){#suite{padding:60px 0}.st{grid-template-columns:minmax(0,1fr);gap:28px}}
-</style>
-<section id="suite"><div class="in"><h2>En ligne en 7 jours</h2><ol class="st">
-<li><h3>Vous envoyez vos infos</h3><p>Horaires, prix, photos et logo, simplement par message.</p></li>
-<li><h3>Vous voyez une première version</h3><p>Sous 3 jours, sur votre téléphone et votre ordinateur.</p></li>
-<li><h3>On ajuste</h3><p>Deux séries de modifications sont comprises.</p></li>
-<li><h3>Le site est publié</h3><p>Sur votre propre nom de domaine.</p></li></ol></div></section>
-<section class="end"><div class="in"><h2>Envie de voir à quoi ressemblerait le vôtre ?</h2><p>Répondez simplement au message qui vous a amené ici, avec le nom de votre entreprise.</p></div></section>
-<footer><div class="in">Studio Meuse. Photos des trois premiers exemples : Pexels.</div></footer>
+</head>
+<body>
+<header class="top"><img src="img/meuse.webp" alt="Coucher de soleil sur l'eau, avec le M de Studio Meuse qui s'y reflète" fetchpriority="high"><canvas id="eau" aria-hidden="true"></canvas>
+<nav aria-label="Principal"><a class="logo" href="#"><img src="img/logo.png" alt="">Studio Meuse</a><a href="#exemples" data-en="Examples">Exemples</a><a href="#prix" data-en="Prices">Prix</a><a href="#suite" data-en="How it works">Déroulement</a><span class="lg" role="group" aria-label="Langue / Language"><button id="lfr">FR</button><button id="len">EN</button></span></nav>
+<div class="txt"><h1 data-en="Websites that make people want to walk in">Des sites qui donnent envie d'entrer</h1><p data-en="For restaurants, salons, trades and small shops. Online in 7 days, at a fixed price.">Pour les restaurants, salons, artisans et petits commerces. En ligne en 7 jours, à prix fixe.</p><a class="btn" href="#exemples" data-en="See the examples">Voir les exemples</a></div></header>
+<main>
+<div class="intro" id="exemples"><h2 data-en="Four businesses, four front doors">Quatre métiers, quatre entrées</h2><p data-en="The first three businesses are fictional: they show what a home page can look like. Yours will have your own words, photos and colours.">Les trois premières entreprises sont fictives : elles montrent à quoi peut ressembler une page d'accueil. La vôtre aura vos textes, vos photos et vos couleurs.</p></div>
+<div id="exs"></div>
+<section class="prix" id="prix"><h2 data-en="You know the price before we start">Le prix, vous le connaissez avant de commencer</h2><div class="pr" id="pr"></div><p data-en="Prices in euros, before tax. We work remotely and welcome clients from any country. You can stop the subscription with one month's notice, and the site stays yours.">Prix en euros, hors taxes. Nous travaillons à distance et acceptons des clients de tous pays. Vous pouvez arrêter l'abonnement avec un mois de préavis, et le site reste à vous.</p></section>
+<section class="suite" id="suite"><h2 data-en="Seven days, start to finish">Sept jours, du début à la fin</h2><ol class="st" id="st"></ol></section>
+<section class="end"><img src="img/meuse.webp" alt="" loading="lazy"><div><h2 data-en="And yours?">Et le vôtre ?</h2><p data-en="Send us the name of your business on Instagram. We will show you a first idea before you decide anything.">Envoyez-nous le nom de votre entreprise sur Instagram. On vous montre une première idée avant que vous décidiez quoi que ce soit.</p><a class="btn" href="https://www.instagram.com/studiomeuse/" target="_blank" rel="noopener" data-en="Message us on Instagram">Nous écrire sur Instagram</a></div></section>
+</main>
+<footer><span>Studio Meuse</span><a href="https://www.instagram.com/studiomeuse/" target="_blank" rel="noopener">Instagram @studiomeuse</a><small data-en="Photos: Anurag Jamwal, Joseph Sung, Mustafa Sheikhmouss and Bailey Alexander, on Unsplash">Photos : Anurag Jamwal, Joseph Sung, Mustafa Sheikhmouss et Bailey Alexander, sur Unsplash</small></footer>
+<script src="meuse.js"></script>
 <script>
 {
-const EN={"Exemples": "Examples", "Prix": "Prices", "Déroulement": "How it works", "Un site clair, pour que vos clients vous trouvent et réservent.": "A clear website, so customers find you and book.", "Nous créons des sites pour les salons, restaurants, artisans et indépendants. Dans votre langue, à prix fixe, où que vous soyez.": "We build websites for salons, restaurants, trades and freelancers. In your language, at a fixed price, wherever you are.", "Voir les exemples": "See the examples", "Quatre exemples, quatre styles": "Four examples, four styles", "Ce sont des démonstrations : les trois premières entreprises sont fictives. Votre site aura vos textes, vos photos et vos couleurs.": "These are demonstrations: the first three businesses are fictional. Your site will have your words, your photos and your colours.", "Salon de coiffure, Paris": "Hair salon, Paris", "Demande de rendez-vous par prestation et par coiffeur": "Booking request by service and by stylist", "Tarifs lisibles d'un coup d'œil": "Prices you can read at a glance", "« Ouvert » ou « fermé » affiché selon l'heure": "Shows “open” or “closed” depending on the time", "Visiter le site": "Visit the site", "Restaurant, Lyon": "Restaurant, Lyon", "Carte et prix directement sur la page, sans PDF": "Menu and prices right on the page, no PDF", "Réservation : jour, heure et nombre de personnes": "Booking by day, time and number of guests", "Horaires et accès faciles à trouver": "Opening hours and directions easy to find", "Artisan, Bruxelles": "Heating engineer, Brussels", "Bouton d'appel toujours visible sur téléphone": "Call button always in view on phones", "Demande de devis avec le quartier et le problème": "Quote request with the area and the problem", "Services et prix de départ expliqués": "Services and starting prices explained", "Boutique en ligne, notre propre projet": "Online shop, our own project", "Produit animé dès l'ouverture de la page": "Product animation as soon as the page opens", "Choix du cuir et de la couleur": "Choice of leather and colour", "Panier et pages de marque": "Basket and brand pages", "Des prix fixes, connus avant de commencer": "Fixed prices, agreed before we start", "Essentiel": "Essential", "puis 49 € par mois": "then €49 a month", "puis 89 € par mois": "then €89 a month", "puis 129 € par mois": "then €129 a month", "Boutique": "Shop", "390 €": "€390", "690 €": "€690", "1 290 €": "€1,290", "Site d'une page en deux langues, fiche Google optimisée, hébergement et une modification par mois.": "One-page site in two languages, improved Google listing, hosting and one change a month.", "Site complet en deux langues, réservation ou devis en ligne, référencement local et rapport mensuel.": "Full site in two languages, online booking or quotes, local search setup and a monthly report.", "Boutique Shopify en deux langues, paiements configurés et mise à jour des produits.": "Shopify store in two languages, payments set up and product updates.", "Prix en euros, hors taxes. Nous travaillons à distance et acceptons des clients de tous pays. Vous pouvez arrêter l'abonnement avec un mois de préavis, et le site reste à vous.": "Prices in euros, before tax. We work remotely and welcome clients from any country. You can stop the subscription with one month's notice, and the site stays yours.", "En ligne en 7 jours": "Online in 7 days", "Vous envoyez vos infos": "You send your details", "Horaires, prix, photos et logo, simplement par message.": "Opening hours, prices, photos and logo, simply by message.", "Vous voyez une première version": "You see a first version", "Sous 3 jours, sur votre téléphone et votre ordinateur.": "Within 3 days, on your phone and computer.", "On ajuste": "We adjust it", "Deux séries de modifications sont comprises.": "Two rounds of changes are included.", "Le site est publié": "The site goes live", "Sur votre propre nom de domaine.": "On your own domain name.", "Envie de voir à quoi ressemblerait le vôtre ?": "Want to see what yours could look like?", "Répondez simplement au message qui vous a amené ici, avec le nom de votre entreprise.": "Just reply to the message that brought you here, with the name of your business.", "Studio Meuse. Photos des trois premiers exemples : Pexels.": "Studio Meuse. Photos in the first three examples: Pexels."};
-const els=[...document.querySelectorAll('nav a,.nav a,h1,h2,h3,p,li,.b,strong,span,footer .in')].filter(e=>!e.children.length&&EN[e.textContent.trim()]);
-const fr=els.map(e=>e.textContent);
-const set=l=>{els.forEach((e,i)=>e.textContent=l=='en'?EN[fr[i].trim()]:fr[i]);document.querySelectorAll('img').forEach(i=>{const f=i.getAttribute('src');if(!f.includes('mirance'))i.setAttribute('src',f.replace(/img\/(en-)?/,l=='en'?'img/en-':'img/'))});document.documentElement.lang=l;for(const x of['fr','en'])document.getElementById('l'+x).setAttribute('aria-pressed',x==l);try{localStorage.setItem('sm-lang',l)}catch(e){}};
-let l=(navigator.language||'fr').startsWith('fr')?'fr':'en';try{l=localStorage.getItem('sm-lang')||l}catch(e){}
-document.getElementById('lfr').addEventListener('click',()=>set('fr'));document.getElementById('len').addEventListener('click',()=>set('en'));set(l);
+const $=i=>document.getElementById(i);
+const X=[["ondine","La Table d'Ondine","Restaurant, Lyon","Restaurant, Lyon","On avance dans la salle avant même d'avoir réservé.","You step into the room before you have even booked.","#2b120a","#fbeede"],["vermeil","Maison Vermeil","Barbier, Lyon","Barber, Lyon","Le fauteuil vous attend, et la réservation est juste à côté.","The chair is waiting, and booking is right next to it.","#1a1a26","#f0cd84"],["ormeau","Atelier Ormeau","Menuisier, Namur","Joiner, Namur","L'outil et les copeaux d'abord, puis la demande de devis.","The plane and the shavings first, then the quote request.","#d8bf9f","#25160f"],["","Mirance","Boutique en ligne, notre propre projet","Online shop, our own project","Un sac qui s'ouvre dès l'arrivée, le choix du cuir et de la couleur.","A bag that opens as you arrive, with a choice of leather and colour.","#25352e","#eef0e8"]];
+const P=[["Essentiel","Essential","390","49",["Site d'une page en deux langues","Fiche Google optimisée","Hébergement compris","Une modification par mois"],["One-page site in two languages","Improved Google listing","Hosting included","One change a month"]],["Pro","Pro","690","89",["Site complet en deux langues","Réservation ou devis en ligne","Référencement local","Rapport mensuel"],["Full site in two languages","Online booking or quotes","Local search setup","Monthly report"]],["Boutique","Shop","1 290","129",["Boutique Shopify en deux langues","Paiements configurés","Mise à jour des produits"],["Shopify store in two languages","Payments set up","Product updates"]]];
+const S=[["Jour 1","Day 1","Vous envoyez vos infos","You send your details","Horaires, prix, photos et logo, simplement par message.","Hours, prices, photos and logo, simply by message."],["Jours 2 et 3","Days 2 and 3","Vous voyez une première version","You see a first version","Sur votre téléphone et votre ordinateur.","On your phone and your computer."],["Jours 4 à 6","Days 4 to 6","On ajuste ensemble","We adjust it together","Deux séries de modifications sont comprises.","Two rounds of changes are included."],["Jour 7","Day 7","Il est en ligne","It is live","Sur votre propre nom de domaine.","On your own domain name."]];
+const EL=[...document.querySelectorAll("[data-en]")];EL.forEach(e=>e.dataset.fr=e.innerHTML);let L="fr";const t=(f,e)=>L=="en"?e:f;
+let clean=[];
+const draw=()=>{clean.forEach(f=>f());clean=[];
+ $("exs").innerHTML=X.map((x,i)=>`<article class="ex" style="--b:${x[6]};--c:${x[7]}"><div><h3>${x[1]}</h3><p class="m">${t(x[2],x[3])}</p><p class="l">${t(x[4],x[5])}</p>${x[0]?`<a class="btn" href="${x[0]}/index.html?lang=${L}">${t("Voir l'accueil","See the home page")}</a>`:""}</div><div class="scr" data-i="${i}"><img src="img/${x[0]||"mirance"}.${x[0]?"webp":"jpg"}" alt="${t("Page d'accueil de","Home page of")} ${x[1]}" loading="lazy">${x[0]?`<img class="tel" src="img/${x[0]}-tel.webp" alt="" loading="lazy">`:""}</div></article>`).join("");
+ $("pr").innerHTML=P.map(p=>`<div><h3>${t(p[0],p[1])}</h3><strong>${t(p[2]+" €","€"+p[2].replace(" ",","))}</strong><span>${t(`puis ${p[3]} € par mois`,`then €${p[3]} a month`)}</span><ul>${t(p[4],p[5]).map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
+ $("st").innerHTML=S.map(s=>`<li><b>${t(s[0],s[1])}</b><div><h3>${t(s[2],s[3])}</h3><p>${t(s[4],s[5])}</p></div></li>`).join("");
+ if(matchMedia("(min-width:861px) and (hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll(".scr").forEach(b=>{const x=X[b.dataset.i];if(!x[0])return;let f;const fit=()=>{if(f)f.style.transform=`scale(${b.clientWidth/1440})`};
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!f){f=document.createElement("iframe");f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.title=x[1];f.src=`${x[0]}/index.html?lang=${L}`;b.insertBefore(f,b.children[1]);fit();f.onload=()=>setTimeout(()=>f&&f.classList.add("on"),500)}else if(!e[0].isIntersecting&&f){f.remove();f=null}},{threshold:.35});io.observe(b);addEventListener("resize",fit);clean.push(()=>{io.disconnect();removeEventListener("resize",fit)})});
+};
+const set=l=>{L=l;document.documentElement.lang=l;EL.forEach(e=>e.innerHTML=l=="en"?e.dataset.en:e.dataset.fr);$("lfr").setAttribute("aria-pressed",l=="fr");$("len").setAttribute("aria-pressed",l=="en");draw();try{localStorage.setItem("sm-lang",l)}catch(e){}};
+$("lfr").onclick=()=>set("fr");$("len").onclick=()=>set("en");let l0=(navigator.language||"fr").startsWith("fr")?"fr":"en";try{l0=localStorage.getItem("sm-lang")||l0}catch(e){}set(l0);
 }
 </script>
-</body></html>
+</body>
+</html>
